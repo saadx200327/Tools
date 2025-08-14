@@ -1,0 +1,312 @@
+{
+  "recipes": {
+    "omnivore": {
+      "breakfast": [
+        {
+          "name": "Oatmeal + Banana + PB",
+          "kcal": 400,
+          "P": 15,
+          "C": 55,
+          "F": 12,
+          "ingredients": {
+            "Oats (dry, cup)": 0.75,
+            "Banana": 1,
+            "Peanut butter (tbsp)": 1
+          }
+        },
+        {
+          "name": "Eggs & Toast",
+          "kcal": 380,
+          "P": 22,
+          "C": 30,
+          "F": 18,
+          "ingredients": {
+            "Eggs (large)": 2,
+            "Whole-grain bread (slice)": 1,
+            "Spinach (cups)": 1
+          }
+        }
+      ],
+      "lunch": [
+        {
+          "name": "Chicken Quinoa Bowl",
+          "kcal": 550,
+          "P": 35,
+          "C": 55,
+          "F": 16,
+          "ingredients": {
+            "Chicken breast (g)": 150,
+            "Quinoa (dry cups)": 0.5,
+            "Mixed greens (cups)": 2
+          }
+        },
+        {
+          "name": "Turkey Sandwich + Apple",
+          "kcal": 520,
+          "P": 30,
+          "C": 60,
+          "F": 14,
+          "ingredients": {
+            "Whole-grain bread (slice)": 2,
+            "Turkey (g)": 120,
+            "Apple": 1
+          }
+        }
+      ],
+      "dinner": [
+        {
+          "name": "Salmon + Broccoli + Sweet Potato",
+          "kcal": 650,
+          "P": 40,
+          "C": 50,
+          "F": 28,
+          "ingredients": {
+            "Salmon (g)": 150,
+            "Broccoli (heads)": 1,
+            "Sweet potato": 1
+          }
+        },
+        {
+          "name": "Beef Stir-fry + Rice",
+          "kcal": 640,
+          "P": 35,
+          "C": 70,
+          "F": 20,
+          "ingredients": {
+            "Beef (g)": 150,
+            "Bell pepper": 1,
+            "Broccoli (heads)": 0.5,
+            "Rice (dry cups)": 0.6
+          }
+        }
+      ],
+      "snacks": [
+        {
+          "name": "Greek Yogurt + Berries",
+          "kcal": 180,
+          "P": 12,
+          "C": 22,
+          "F": 4,
+          "ingredients": {
+            "Greek yogurt (g)": 170,
+            "Berries (cups)": 0.5
+          }
+        },
+        {
+          "name": "Protein Shake",
+          "kcal": 200,
+          "P": 25,
+          "C": 6,
+          "F": 6,
+          "ingredients": {
+            "Protein powder (scoop)": 1,
+            "Milk (cups)": 1
+          }
+        }
+      ]
+    },
+    "vegetarian": {
+      "breakfast": [
+        {
+          "name": "Tofu Scramble + Toast",
+          "kcal": 420,
+          "P": 24,
+          "C": 35,
+          "F": 18,
+          "ingredients": {
+            "Tofu (g)": 120,
+            "Whole-grain bread (slice)": 1,
+            "Spinach (cups)": 1
+          }
+        },
+        {
+          "name": "Overnight Oats",
+          "kcal": 380,
+          "P": 16,
+          "C": 55,
+          "F": 10,
+          "ingredients": {
+            "Oats (dry, cup)": 0.75,
+            "Milk (cups)": 1,
+            "Chia (tbsp)": 1
+          }
+        }
+      ],
+      "lunch": [
+        {
+          "name": "Chickpea Salad Bowl",
+          "kcal": 520,
+          "P": 20,
+          "C": 60,
+          "F": 16,
+          "ingredients": {
+            "Chickpeas (can)": 1,
+            "Mixed greens (cups)": 2,
+            "Olive oil (tbsp)": 1
+          }
+        },
+        {
+          "name": "Paneer Stir-fry + Rice",
+          "kcal": 560,
+          "P": 25,
+          "C": 60,
+          "F": 18,
+          "ingredients": {
+            "Paneer (g)": 120,
+            "Veg mix (cups)": 2,
+            "Rice (dry cups)": 0.6
+          }
+        }
+      ],
+      "dinner": [
+        {
+          "name": "Lentil Curry + Rice",
+          "kcal": 620,
+          "P": 28,
+          "C": 90,
+          "F": 14,
+          "ingredients": {
+            "Lentils (dry cups)": 0.75,
+            "Rice (dry cups)": 0.6,
+            "Tomato (pcs)": 1
+          }
+        },
+        {
+          "name": "Veggie Pasta + Pesto",
+          "kcal": 630,
+          "P": 22,
+          "C": 85,
+          "F": 18,
+          "ingredients": {
+            "Pasta (dry cups)": 1,
+            "Zucchini": 1,
+            "Pesto (tbsp)": 1
+          }
+        }
+      ],
+      "snacks": [
+        {
+          "name": "Greek Yogurt + Honey",
+          "kcal": 200,
+          "P": 12,
+          "C": 30,
+          "F": 2,
+          "ingredients": {
+            "Greek yogurt (g)": 170,
+            "Honey (tbsp)": 1
+          }
+        },
+        {
+          "name": "Nuts Mix",
+          "kcal": 220,
+          "P": 6,
+          "C": 8,
+          "F": 18,
+          "ingredients": {
+            "Mixed nuts (g)": 30
+          }
+        }
+      ]
+    },
+    "keto": {
+      "breakfast": [
+        {
+          "name": "Eggs + Avocado",
+          "kcal": 420,
+          "P": 22,
+          "C": 8,
+          "F": 32,
+          "ingredients": {
+            "Eggs (large)": 2,
+            "Avocado": 0.5
+          }
+        },
+        {
+          "name": "Greek Yogurt (full-fat) + Nuts",
+          "kcal": 380,
+          "P": 15,
+          "C": 10,
+          "F": 28,
+          "ingredients": {
+            "Greek yogurt (g)": 170,
+            "Mixed nuts (g)": 30
+          }
+        }
+      ],
+      "lunch": [
+        {
+          "name": "Chicken Caesar (no croutons)",
+          "kcal": 520,
+          "P": 38,
+          "C": 10,
+          "F": 32,
+          "ingredients": {
+            "Chicken breast (g)": 150,
+            "Romaine (cups)": 2,
+            "Parmesan (g)": 20
+          }
+        },
+        {
+          "name": "Tuna Salad Lettuce Wraps",
+          "kcal": 500,
+          "P": 35,
+          "C": 6,
+          "F": 34,
+          "ingredients": {
+            "Tuna (cans)": 1,
+            "Lettuce (cups)": 2,
+            "Olive oil (tbsp)": 1
+          }
+        }
+      ],
+      "dinner": [
+        {
+          "name": "Steak + Butter Broccoli",
+          "kcal": 650,
+          "P": 40,
+          "C": 10,
+          "F": 45,
+          "ingredients": {
+            "Steak (g)": 150,
+            "Broccoli (heads)": 1,
+            "Butter (tbsp)": 1
+          }
+        },
+        {
+          "name": "Chicken Thighs + Asparagus",
+          "kcal": 620,
+          "P": 38,
+          "C": 8,
+          "F": 42,
+          "ingredients": {
+            "Chicken thigh (g)": 180,
+            "Asparagus (bunch)": 1,
+            "Olive oil (tbsp)": 1
+          }
+        }
+      ],
+      "snacks": [
+        {
+          "name": "Cheese Sticks",
+          "kcal": 200,
+          "P": 12,
+          "C": 2,
+          "F": 16,
+          "ingredients": {
+            "Cheese sticks": 2
+          }
+        },
+        {
+          "name": "Olives",
+          "kcal": 160,
+          "P": 2,
+          "C": 4,
+          "F": 16,
+          "ingredients": {
+            "Olives (g)": 50
+          }
+        }
+      ]
+    }
+  }
+}

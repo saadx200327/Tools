@@ -1,0 +1,624 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Multi-Tool — Scanner, Travel, Nutrition, Profit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="navwrap">
+      <strong>🧰 Multi-Tool</strong>
+      <a class="btn active" href="#scanner">Market Bias Scanner</a>
+      <a class="btn" href="#travel">Travel Cost & Safety</a>
+      <a class="btn" href="#nutrition">Nutrition & Meal Planner</a>
+      <a class="btn" href="#business">Business Profit Calc</a>
+      <span class="badge">Offline-ready</span>
+    </div>
+  </nav>
+  <div class="container">
+    <h1>All-in-One Tools (Runs Fully Offline)</h1>
+    <p class="small">Drop this folder on GitHub Pages or open <code>index.html</code> locally. All logic and data are bundled — no servers, no APIs.</p>
+
+    <!-- Scanner -->
+    <section id="scanner" class="card">
+      <h2>1) Market Bias Scanner</h2>
+      <p class="small">Pick the states that best match your chart. Each selection votes Bull / Bear / Neutral. We score and explain the bias.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <div class="row">
+            <div>
+              <label>RSI</label>
+              <select id="rsi">
+                <option value="">— choose —</option>
+                <option value="lt30">Below 30 (oversold)</option>
+                <option value="30_40">30–40</option>
+                <option value="40_60">40–60 (neutral)</option>
+                <option value="60_70">60–70</option>
+                <option value="gt70">Above 70 (overbought)</option>
+              </select>
+            </div>
+            <div>
+              <label>MACD</label>
+              <select id="macd">
+                <option value="">— choose —</option>
+                <option value="bull_cross">Bullish cross</option>
+                <option value="bear_cross">Bearish cross</option>
+                <option value="bull_cont">Bullish continuation (above signal & 0)</option>
+                <option value="bear_cont">Bearish continuation (below signal & 0)</option>
+                <option value="flat">Flat/indecisive</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Stochastic</label>
+              <select id="stoch">
+                <option value="">— choose —</option>
+                <option value="oversold_cross_up">Oversold cross up (&lt;20)</option>
+                <option value="overbought_cross_down">Overbought cross down (&gt;80)</option>
+                <option value="mid_bull">Mid-zone bullish (20–80 rising)</option>
+                <option value="mid_bear">Mid-zone bearish (20–80 falling)</option>
+                <option value="flat">Flat</option>
+              </select>
+            </div>
+            <div>
+              <label>VWAP</label>
+              <select id="vwap">
+                <option value="">— choose —</option>
+                <option value="above">Price above VWAP</option>
+                <option value="below">Price below VWAP</option>
+                <option value="touching">Touching VWAP</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Candlestick</label>
+              <select id="candle">
+                <option value="">— choose —</option>
+                <option value="bull_engulf">Bullish engulfing / marubozu</option>
+                <option value="bear_engulf">Bearish engulfing / marubozu</option>
+                <option value="hammer">Hammer (after drop)</option>
+                <option value="shooting_star">Shooting star (after rally)</option>
+                <option value="doji">Doji / indecision</option>
+              </select>
+            </div>
+            <div>
+              <label>Volume</label>
+              <select id="vol">
+                <option value="">— choose —</option>
+                <option value="low">Low</option>
+                <option value="avg">Average</option>
+                <option value="high_up">High on green candles</option>
+                <option value="high_down">High on red candles</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Price vs S/R</label>
+              <select id="sr">
+                <option value="">— choose —</option>
+                <option value="near_support">Near strong support</option>
+                <option value="near_resistance">Near strong resistance</option>
+                <option value="breakout">Breaking above key level</option>
+                <option value="breakdown">Breaking below key level</option>
+                <option value="range_mid">Range middle</option>
+              </select>
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button onclick="calcScanner()">Calculate Bias</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Output</h3>
+          <div class="kpi">
+            <div id="biasTag" class="pill">Bias: —</div>
+            <div id="scoreTag" class="pill">Bull 0 • Bear 0</div>
+            <div id="confTag" class="pill">Confidence —%</div>
+          </div>
+          <hr>
+          <div id="explain" class="small"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel -->
+    <section id="travel" class="card">
+      <h2>2) Travel Cost & Safety Checker</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <div class="row">
+            <div>
+              <label>Destination (city or country)</label>
+              <input id="dest" placeholder="e.g., Rome or Japan">
+            </div>
+            <div>
+              <label>Budget Tier</label>
+              <select id="budgetTier">
+                <option value="low">Low</option>
+                <option value="mid" selected>Mid</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Start Date</label>
+              <input id="startDate" type="date">
+            </div>
+            <div>
+              <label>End Date</label>
+              <input id="endDate" type="date">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Safety Priority</label>
+              <select id="safetyPriority">
+                <option value="low">Low</option>
+                <option value="med" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button onclick="calcTravel()">Estimate Trip</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Output</h3>
+          <div class="kpi">
+            <div id="tripCost" class="pill">Total: —</div>
+            <div id="flightCost" class="pill">Flight: —</div>
+            <div id="hotelCost" class="pill">Hotel: —</div>
+          </div>
+          <p class="small" id="tripNights"></p>
+          <h3>Best Months</h3>
+          <div id="bestMonths" class="small"></div>
+          <h3>Safety</h3>
+          <div id="safetyScore" class="small"></div>
+          <h3>Local Scams</h3>
+          <ul id="scamList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nutrition -->
+    <section id="nutrition" class="card">
+      <h2>3) Nutrition & Meal Planner</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <div class="row">
+            <div>
+              <label>Age</label>
+              <input id="age" type="number" min="10" max="100" value="25">
+            </div>
+            <div>
+              <label>Gender</label>
+              <select id="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Weight (kg)</label>
+              <input id="weight" type="number" min="30" max="200" value="70">
+            </div>
+            <div>
+              <label>Height (cm)</label>
+              <input id="height" type="number" min="120" max="220" value="175">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Activity</label>
+              <select id="activity">
+                <option value="1.2">Sedentary (1.2)</option>
+                <option value="1.375">Light (1.375)</option>
+                <option value="1.55" selected>Moderate (1.55)</option>
+                <option value="1.725">Very Active (1.725)</option>
+              </select>
+            </div>
+            <div>
+              <label>Goal</label>
+              <select id="goal">
+                <option value="cut">Lose Fat</option>
+                <option value="maintain">Maintain</option>
+                <option value="bulk">Gain Muscle</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Diet</label>
+              <select id="diet">
+                <option value="omnivore">None (general)</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="keto">Keto</option>
+              </select>
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button onclick="calcNutrition()">Plan Week</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Targets</h3>
+          <div class="kpi">
+            <div id="kcalTag" class="pill">Calories: —</div>
+            <div id="macroTag" class="pill">P/C/F: —</div>
+          </div>
+          <h3>7-Day Plan</h3>
+          <div id="mealPlan"></div>
+          <h3>Grocery List</h3>
+          <div id="groceries"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business -->
+    <section id="business" class="card">
+      <h2>4) Business Idea Profit Calculator</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <div class="row">
+            <div>
+              <label>Industry / Niche</label>
+              <input id="bizIndustry" placeholder="e.g., Food truck, tutoring, skincare">
+            </div>
+            <div>
+              <label>Price per Unit ($)</label>
+              <input id="bizPrice" type="number" value="50">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Estimated Monthly Customers</label>
+              <input id="bizCust" type="number" value="200">
+            </div>
+            <div>
+              <label>Monthly Expenses ($)</label>
+              <input id="bizExp" type="number" value="7000">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>&nbsp;</label>
+              <button onclick="calcBusiness()">Calculate</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Output</h3>
+          <div class="kpi">
+            <div id="bizProfit" class="pill">Monthly Profit: —</div>
+            <div id="bizAnnual" class="pill">Annual: —</div>
+            <div id="bizBE" class="pill">Break-even: —</div>
+          </div>
+          <h3>Scaling Suggestions</h3>
+          <ul id="bizScale"></ul>
+          <h3>Risk Factors</h3>
+          <ul id="bizRisk"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Built for Saad • Everything computed locally in your browser.
+    </div>
+  </div>
+
+  <script src="data/travel.json" type="application/json" id="travelData"></script>
+  <script src="data/nutrition.json" type="application/json" id="nutritionData"></script>
+  <script>
+    // -------- Helpers --------
+    const $ = (id)=>document.getElementById(id);
+    const fmtUSD = (n)=> n===null?'—':("$"+n.toLocaleString(undefined,{maximumFractionDigits:0}));
+    const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
+
+    // -------- 1) Market Bias Scanner --------
+    function voteFromScanner(){
+      const votes = [];
+      const explain = [];
+
+      // RSI
+      switch($('rsi').value){
+        case 'lt30': votes.push({bull:1,bear:0, why:'RSI oversold (<30) → bullish mean-revert'}); break;
+        case '30_40': votes.push({bull:1,bear:0, why:'RSI rising from 30–40 → mild bull'}); break;
+        case '40_60': votes.push({bull:0,bear:0, why:'RSI neutral (40–60)'}); break;
+        case '60_70': votes.push({bull:0,bear:1, why:'RSI 60–70 → near overbought'}); break;
+        case 'gt70': votes.push({bull:0,bear:1, why:'RSI overbought (>70) → bearish mean-revert'}); break;
+      }
+      // MACD
+      switch($('macd').value){
+        case 'bull_cross': votes.push({bull:1,bear:0, why:'MACD bullish cross'}); break;
+        case 'bear_cross': votes.push({bull:0,bear:1, why:'MACD bearish cross'}); break;
+        case 'bull_cont': votes.push({bull:1,bear:0, why:'MACD above signal & 0 → trend up'}); break;
+        case 'bear_cont': votes.push({bull:0,bear:1, why:'MACD below signal & 0 → trend down'}); break;
+        case 'flat': votes.push({bull:0,bear:0, why:'MACD flat'}); break;
+      }
+      // Stochastic
+      switch($('stoch').value){
+        case 'oversold_cross_up': votes.push({bull:1,bear:0, why:'Stoch <20 cross up'}); break;
+        case 'overbought_cross_down': votes.push({bull:0,bear:1, why:'Stoch >80 cross down'}); break;
+        case 'mid_bull': votes.push({bull:1,bear:0, why:'Stoch rising mid-zone'}); break;
+        case 'mid_bear': votes.push({bull:0,bear:1, why:'Stoch falling mid-zone'}); break;
+        case 'flat': votes.push({bull:0,bear:0, why:'Stoch flat'}); break;
+      }
+      // VWAP
+      switch($('vwap').value){
+        case 'above': votes.push({bull:1,bear:0, why:'Price > VWAP → intraday buyers control'}); break;
+        case 'below': votes.push({bull:0,bear:1, why:'Price < VWAP → intraday sellers control'}); break;
+        case 'touching': votes.push({bull:0,bear:0, why:'At VWAP → balance'}); break;
+      }
+      // Candle
+      switch($('candle').value){
+        case 'bull_engulf': votes.push({bull:1,bear:0, why:'Bullish candle/engulfing'}); break;
+        case 'bear_engulf': votes.push({bull:0,bear:1, why:'Bearish candle/engulfing'}); break;
+        case 'hammer': votes.push({bull:1,bear:0, why:'Hammer after drop'}); break;
+        case 'shooting_star': votes.push({bull:0,bear:1, why:'Shooting star after rally'}); break;
+        case 'doji': votes.push({bull:0,bear:0, why:'Doji → indecision'}); break;
+      }
+      // Volume
+      switch($('vol').value){
+        case 'low': votes.push({bull:0,bear:0, why:'Low volume → weak conviction'}); break;
+        case 'avg': votes.push({bull:0,bear:0, why:'Average volume'}); break;
+        case 'high_up': votes.push({bull:1,bear:0, why:'High volume on green → bull confirmation'}); break;
+        case 'high_down': votes.push({bull:0,bear:1, why:'High volume on red → bear confirmation'}); break;
+      }
+      // S/R
+      switch($('sr').value){
+        case 'near_support': votes.push({bull:1,bear:0, why:'Near strong support → bounce odds up'}); break;
+        case 'near_resistance': votes.push({bull:0,bear:1, why:'Near strong resistance → rejection risk'}); break;
+        case 'breakout': votes.push({bull:1,bear:0, why:'Breaking above key level → breakout'}); break;
+        case 'breakdown': votes.push({bull:0,bear:1, why:'Breaking below key level → breakdown'}); break;
+        case 'range_mid': votes.push({bull:0,bear:0, why:'Range middle'}); break;
+      }
+      return {votes, explain};
+    }
+    function calcScanner(){
+      const {votes} = voteFromScanner();
+      let bull=0,bear=0;
+      const why=[];
+      votes.forEach(v=>{bull+=v.bull;bear+=v.bear; if(v.why) why.push(v.why)});
+      let bias='Neutral', cls='pill';
+      if(bull>bear){bias='Bullish';cls+=' good'}
+      else if(bear>bull){bias='Bearish';cls+=' bad'}
+      else {bias='Neutral';cls+=' warn'}
+      const total = bull+bear+(votes.length - (bull+bear)); // includes neutrals
+      const conf = total? Math.round(100*Math.max(bull,bear)/votes.length):0;
+      $('biasTag').className=cls;
+      $('biasTag').textContent=`Bias: ${bias}`;
+      $('scoreTag').textContent=`Bull ${bull} • Bear ${bear}`;
+      $('confTag').textContent=`Confidence ${conf}%`;
+      $('explain').innerHTML = why.length? ('<ul>'+why.map(w=>`<li>${w}</li>`).join('')+'</ul>') : 'Select conditions then click Calculate.';
+    }
+
+    // -------- 2) Travel Cost & Safety Checker --------
+    const travelData = JSON.parse(document.getElementById('travelData').text);
+    function guessPlace(dest){
+      const key = dest.trim().toLowerCase();
+      if(travelData.places[key]) return {key, ...travelData.places[key]};
+      // fallback heuristics by keyword
+      const kw = [
+        ['mex','mex_carib_central','north_america_near'],
+        ['can','north_america','domestic_us'],
+        ['usa','north_america','domestic_us'],
+        ['europe','europe','europe'],
+        ['italy','europe','europe'],
+        ['france','europe','europe'],
+        ['uk','europe','europe'],
+        ['japan','east_asia','east_asia'],
+        ['korea','east_asia','east_asia'],
+        ['china','east_asia','east_asia'],
+        ['thailand','se_asia','se_asia'],
+        ['bali','se_asia','se_asia'],
+        ['india','south_asia','south_asia'],
+        ['uae','middle_east','middle_east'],
+        ['dubai','middle_east','middle_east'],
+        ['egypt','africa','africa'],
+        ['south africa','africa','africa'],
+        ['australia','oceania','oceania'],
+        ['sydney','oceania','oceania']
+      ];
+      for(const [frag,region,base] of kw){
+        if(key.includes(frag)) return {key, region, baseline: base};
+      }
+      // default
+      return {key, region:'north_america', baseline:'domestic_us'};
+    }
+    function monthList(nums){
+      const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return nums.map(m=>names[m-1]).join(', ');
+    }
+    function nightsBetween(a,b){
+      if(!a||!b) return 0;
+      const ms = (new Date(b)-new Date(a));
+      const n = Math.round(ms/86400000);
+      return Math.max(1,n);
+    }
+    function seasonAdj(month, region){
+      // +25% in peak, -15% in off, else baseline
+      const r = travelData.regions[region] || travelData.regions['north_america'];
+      if(r.peak.includes(month)) return 1.25;
+      if(r.off.includes(month)) return 0.85;
+      return 1.0;
+    }
+    function calcTravel(){
+      const dest = $('dest').value||'Paris';
+      const {region, baseline, key} = guessPlace(dest);
+      const start = $('startDate').value;
+      const end = $('endDate').value;
+      const nights = nightsBetween(start,end);
+      const month = start ? (new Date(start).getMonth()+1) : (new Date().getMonth()+1);
+      const tier = $('budgetTier').value;
+      const pr = travelData.regions[region] || travelData.regions['north_america'];
+
+      // Flight estimate (from LAX baseline + season)
+      const basePrice = travelData.flight_baseline[baseline] || 500;
+      let flight = basePrice * seasonAdj(month, region);
+      // budget tier slightly influences willingness to pay
+      flight *= (tier==='low'?0.95 : tier==='high'?1.15:1.0);
+      flight = Math.round(flight);
+
+      // Hotel estimate
+      const mid = pr.hotel_mid || 100;
+      let nightly = mid * (tier==='low'?0.7 : tier==='high'?1.6:1.0);
+      nightly *= seasonAdj(month, region);
+      nightly = Math.max(40, nightly);
+      const hotel = Math.round(nightly * Math.max(1,nights));
+
+      // Safety
+      const safety = travelData.safety[key] ?? 60;
+      const pri = $('safetyPriority').value;
+      const label = safety>=70?'Generally Safe' : safety>=55?'Moderate Caution' : 'Higher Caution';
+      const tipsBase = [
+        'Keep a low profile; avoid displaying valuables.',
+        'Use registered taxis or apps; confirm fares.',
+        'Secure passport/cards; use hotel safe.',
+        'Stay aware in crowds; pickpockets target distracted tourists.'
+      ];
+      const extra = pri==='high'? ' Consider registering your trip and checking official advisories before travel.' : '';
+      const safetyHtml = `Safety Score: <strong>${safety}/100</strong> — ${label}. ${tipsBase[0]} ${tipsBase[1]} ${tipsBase[2]} ${tipsBase[3]}${extra}`;
+
+      // Best months
+      const best = monthList(pr.shoulder);
+
+      // Scams list (by region)
+      const scams = (travelData.scams[region]||[]).slice(0,4);
+
+      // Render
+      $('flightCost').textContent = 'Flight: '+fmtUSD(flight);
+      $('hotelCost').textContent = 'Hotel: '+fmtUSD(hotel)+` (${Math.max(1,nights)} night${nights==1?'':'s'} @ ~${fmtUSD(Math.round(nightly))}/night)`;
+      $('tripCost').textContent   = 'Total: '+fmtUSD(flight+hotel);
+      $('tripNights').textContent = `Destination region: ${region.replaceAll('_',' ')} • Best months (price & weather): ${best}`;
+      $('bestMonths').textContent = best;
+      $('safetyScore').innerHTML  = safetyHtml;
+      $('scamList').innerHTML     = scams.map(s=>`<li><strong>${s.name}:</strong> ${s.tip}</li>`).join('');
+    }
+
+    // -------- 3) Nutrition & Meal Planner --------
+    const nutData = JSON.parse(document.getElementById('nutritionData').text);
+    function bmr(gender, w, h, age){
+      return gender==='male'
+        ? 10*w + 6.25*h - 5*age + 5
+        : 10*w + 6.25*h - 5*age - 161;
+    }
+    function calcNutrition(){
+      const age = +$('age').value, gender=$('gender').value;
+      const w=+$('weight').value, h=+$('height').value;
+      const act = +$('activity').value, goal=$('goal').value, diet=$('diet').value;
+
+      let maintenance = bmr(gender,w,h,age)*act;
+      let target=maintenance;
+      if(goal==='cut') target = maintenance*0.8;
+      if(goal==='bulk') target = maintenance+300;
+      target = Math.round(target);
+
+      // Macros
+      let Pperc=0.3, Fperc=0.25, Cperc=0.45; // default balanced
+      if(goal==='cut'){ Pperc=0.3; Fperc=0.25; Cperc=0.45; }
+      if(goal==='bulk'){ Pperc=0.25; Fperc=0.25; Cperc=0.50; }
+      if(diet==='keto'){ Pperc=0.20; Fperc=0.70; Cperc=0.10; }
+      const P = Math.round((target*Pperc)/4);
+      const F = Math.round((target*Fperc)/9);
+      const C = Math.round((target*Cperc)/4);
+
+      $('kcalTag').textContent = `Calories: ${target}`;
+      $('macroTag').textContent = `P/C/F: ${P}g / ${C}g / ${F}g`;
+
+      // Build 7-day plan from recipe pools
+      const pool = nutData.recipes[diet];
+      function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+      const days = [];
+      for(let d=0; d<7; d++){
+        const B = pick(pool.breakfast);
+        const L = pick(pool.lunch);
+        const D = pick(pool.dinner);
+        const S1 = pick(pool.snacks);
+        const S2 = pick(pool.snacks);
+        const day = {B,L,D,S1,S2};
+        // sum macros
+        const sum = (r)=>({k:r.kcal,P:r.P,C:r.C,F:r.F});
+        let tot = {k:0,P:0,C:0,F:0};
+        [B,L,D,S1,S2].forEach(x=>{tot.k+=x.kcal;tot.P+=x.P;tot.C+=x.C;tot.F+=x.F;});
+        day.tot = tot;
+        days.push(day);
+      }
+      // Render plan
+      const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      let html='';
+      const groceries={};
+      function addIngr(obj, mult=1){
+        Object.entries(obj||{}).forEach(([k,v])=>{
+          groceries[k] = (groceries[k]||0) + v*mult;
+        });
+      }
+      days.forEach((d,i)=>{
+        html+=`<div class="card"><strong>Day ${i+1}</strong> — ~${d.tot.k} kcal, P${d.tot.P} C${d.tot.C} F${d.tot.F}<br>
+        <ul>
+          <li><em>Breakfast:</em> ${d.B.name}</li>
+          <li><em>Lunch:</em> ${d.L.name}</li>
+          <li><em>Snack:</em> ${d.S1.name}</li>
+          <li><em>Dinner:</em> ${d.D.name}</li>
+          <li><em>Snack:</em> ${d.S2.name}</li>
+        </ul></div>`;
+        [d.B,d.L,d.D,d.S1,d.S2].forEach(r=>addIngr(r.ingredients,1));
+      });
+      $('mealPlan').innerHTML = html;
+
+      // Groceries
+      const list = Object.entries(groceries).map(([k,v])=>`<li>${k}: ${Math.round(v*10)/10}</li>`).join('');
+      $('groceries').innerHTML = `<ul>${list}</ul><p class="small">Quantities are approximate; round up to common pack sizes.</p>`;
+    }
+
+    // -------- 4) Business Profit Calculator --------
+    function calcBusiness(){
+      const industry = $('bizIndustry').value||'General';
+      const price = +$('bizPrice').value||0;
+      const customers = +$('bizCust').value||0;
+      const expenses = +$('bizExp').value||0;
+
+      const revenue = price*customers;
+      const profit = revenue - expenses;
+      const annual = profit*12;
+      const breakEvenCust = price>0? Math.ceil(expenses/price) : Infinity;
+
+      $('bizProfit').textContent = 'Monthly Profit: '+fmtUSD(profit);
+      $('bizAnnual').textContent = 'Annual: '+fmtUSD(annual);
+      $('bizBE').textContent = 'Break-even: '+(isFinite(breakEvenCust)? `${breakEvenCust} customers/mo` : 'n/a');
+
+      // Scaling suggestions
+      const scale=[];
+      if(customers<breakEvenCust) scale.push('Increase demand: run targeted promos, referrals, or partnerships to reach break-even volume.');
+      if(price>0 && customers>0 && profit>0) scale.push('Test a small price increase or add-on bundles to lift margin without hurting demand.');
+      if(expenses>0 && revenue>0 && expenses/revenue>0.6) scale.push('Optimize fixed costs: renegotiate suppliers, move to lower-cost channels, or automate tasks.');
+      scale.push('Expand channels: add online sales/booking to reach customers beyond your local radius.');
+      scale.push('Increase revenue per customer: upsell accessories, warranties, or service packages.');
+      $('bizScale').innerHTML = scale.slice(0,5).map(s=>`<li>${s}</li>`).join('');
+
+      // Risks
+      const risks=[];
+      if(customers<breakEvenCust) risks.push('Demand risk: current customer estimate is below break-even; validate market need with real tests.');
+      if(profit<=0) risks.push('Cash flow risk: monthly loss leaves no buffer for slow periods or emergencies.');
+      risks.push('Competition: monitor pricing/quality; differentiate or niche down to avoid margin compression.');
+      if(expenses>revenue*0.8) risks.push('High overhead risk: fixed costs are high relative to revenue. Keep costs flexible if possible.');
+      $('bizRisk').innerHTML = risks.map(r=>`<li>${r}</li>`).join('');
+    }
+  </script>
+</body>
+</html>

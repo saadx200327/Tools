@@ -1,0 +1,368 @@
+{
+  "regions": {
+    "europe": {
+      "peak": [
+        6,
+        7,
+        8
+      ],
+      "shoulder": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "off": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "hotel_mid": 120
+    },
+    "north_america": {
+      "peak": [
+        6,
+        7,
+        8,
+        12
+      ],
+      "shoulder": [
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "off": [
+        1,
+        2,
+        3
+      ],
+      "hotel_mid": 110
+    },
+    "mex_carib_central": {
+      "peak": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "shoulder": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "off": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "hotel_mid": 95
+    },
+    "east_asia": {
+      "peak": [
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "shoulder": [
+        2,
+        6,
+        11
+      ],
+      "off": [
+        1,
+        7,
+        8,
+        12
+      ],
+      "hotel_mid": 105
+    },
+    "south_asia": {
+      "peak": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "shoulder": [
+        3,
+        10
+      ],
+      "off": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hotel_mid": 70
+    },
+    "se_asia": {
+      "peak": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "shoulder": [
+        4,
+        10
+      ],
+      "off": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hotel_mid": 65
+    },
+    "middle_east": {
+      "peak": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "shoulder": [
+        5
+      ],
+      "off": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "hotel_mid": 100
+    },
+    "africa": {
+      "peak": [
+        7,
+        8,
+        9
+      ],
+      "shoulder": [
+        5,
+        6,
+        10
+      ],
+      "off": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hotel_mid": 85
+    },
+    "oceania": {
+      "peak": [
+        12,
+        1,
+        2
+      ],
+      "shoulder": [
+        3,
+        4,
+        11
+      ],
+      "off": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hotel_mid": 120
+    }
+  },
+  "flight_baseline": {
+    "domestic_us": 350,
+    "north_america_near": 450,
+    "europe": 900,
+    "central_south_america": 650,
+    "east_asia": 950,
+    "se_asia": 1000,
+    "south_asia": 1000,
+    "middle_east": 950,
+    "africa": 1000,
+    "oceania": 900
+  },
+  "places": {
+    "los angeles": {
+      "region": "north_america",
+      "baseline": "domestic_us"
+    },
+    "new york": {
+      "region": "north_america",
+      "baseline": "domestic_us"
+    },
+    "mexico city": {
+      "region": "mex_carib_central",
+      "baseline": "north_america_near"
+    },
+    "cancun": {
+      "region": "mex_carib_central",
+      "baseline": "north_america_near"
+    },
+    "rome": {
+      "region": "europe",
+      "baseline": "europe"
+    },
+    "paris": {
+      "region": "europe",
+      "baseline": "europe"
+    },
+    "london": {
+      "region": "europe",
+      "baseline": "europe"
+    },
+    "tokyo": {
+      "region": "east_asia",
+      "baseline": "east_asia"
+    },
+    "seoul": {
+      "region": "east_asia",
+      "baseline": "east_asia"
+    },
+    "bangkok": {
+      "region": "se_asia",
+      "baseline": "se_asia"
+    },
+    "bali": {
+      "region": "se_asia",
+      "baseline": "se_asia"
+    },
+    "mumbai": {
+      "region": "south_asia",
+      "baseline": "south_asia"
+    },
+    "dubai": {
+      "region": "middle_east",
+      "baseline": "middle_east"
+    },
+    "cape town": {
+      "region": "africa",
+      "baseline": "africa"
+    },
+    "sydney": {
+      "region": "oceania",
+      "baseline": "oceania"
+    }
+  },
+  "safety": {
+    "paris": 65,
+    "rome": 68,
+    "london": 70,
+    "mexico city": 46,
+    "cancun": 58,
+    "tokyo": 85,
+    "seoul": 82,
+    "bangkok": 60,
+    "bali": 64,
+    "mumbai": 52,
+    "dubai": 80,
+    "cape town": 40,
+    "sydney": 78,
+    "los angeles": 55,
+    "new york": 60
+  },
+  "scams": {
+    "europe": [
+      {
+        "name": "Bracelet/Gift Scam",
+        "tip": "Decline unsolicited items; return and walk away."
+      },
+      {
+        "name": "Fake Petition",
+        "tip": "Don\u2019t sign or donate; keep valuables secure."
+      },
+      {
+        "name": "Taxi Overcharge",
+        "tip": "Insist on the meter or use rideshare apps."
+      },
+      {
+        "name": "Closed Attraction Detour",
+        "tip": "Verify hours at official entrance."
+      }
+    ],
+    "mex_carib_central": [
+      {
+        "name": "Taxi Fare Switch",
+        "tip": "Agree fare before ride; pay exact change."
+      },
+      {
+        "name": "Timeshare Pitch",
+        "tip": "Avoid \u2018free breakfast\u2019 high-pressure sales."
+      }
+    ],
+    "east_asia": [
+      {
+        "name": "Tea Ceremony Invite",
+        "tip": "Avoid unsolicited invites to bars/cafes."
+      },
+      {
+        "name": "Taxi Long-Route",
+        "tip": "Follow along map; choose reputable taxis."
+      }
+    ],
+    "se_asia": [
+      {
+        "name": "Gemstone/Custom Suit",
+        "tip": "Politely refuse miracle deals and tours."
+      },
+      {
+        "name": "Motorbike Damage",
+        "tip": "Photograph rentals; use reputable shops."
+      }
+    ],
+    "south_asia": [
+      {
+        "name": "Fake Guides",
+        "tip": "Use registered guides at official counters."
+      },
+      {
+        "name": "Tuk-tuk Detours",
+        "tip": "Insist on direct route; avoid \u2018shopping stops\u2019."
+      }
+    ],
+    "middle_east": [
+      {
+        "name": "Counterfeit Goods",
+        "tip": "Buy from official stores; examine receipts."
+      }
+    ],
+    "africa": [
+      {
+        "name": "Distraction Theft",
+        "tip": "Stay aware; keep bags zipped and front-facing."
+      }
+    ],
+    "north_america": [
+      {
+        "name": "Card Skimmers",
+        "tip": "Use ATMs inside banks; cover keypad."
+      }
+    ],
+    "oceania": [
+      {
+        "name": "Overpriced Tours",
+        "tip": "Compare operators; book with reviews."
+      }
+    ]
+  }
+}
